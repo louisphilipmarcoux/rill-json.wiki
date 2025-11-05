@@ -34,14 +34,14 @@ while let Some(event) = parser.next() {
 
 ### Advanced Example: Parsing an Array of Objects
 
-A more complex task is to parse a _list_ of items. For example, let's find the username of _every_ user in an array.
+A more complex task is to parse a _list_ of items. For example, let's find the ```username``` of _every_ user in an array.
 
 This requires a small state machine to track:
 
-- Are we inside the main users array? (in_users_array)
-- Did we just see a "username" key? (in_username_key)
+- Are we inside the main ```users``` array? (```in_users_array```)
+- Did we just see a ```"username"``` key? (```in_username_key```)
 
-```rust
+```
 use rill_json::{parse_streaming, ParserEvent};
 
 let big_json = r#"

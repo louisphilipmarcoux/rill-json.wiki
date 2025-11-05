@@ -6,7 +6,7 @@ The main function is ```parse_streaming()```, which returns a ```Result&lt;Strea
 
 This example (also in the ```README.md```) shows how to find the _first_ occurrence of a value associated with a key.
 
-```
+```rust
 use rill_json::{parse_streaming, ParserEvent};
 
 let json_data = r#"{ "name": "Babbage", "id": 1815 }"#;
@@ -41,7 +41,7 @@ This requires a small state machine to track:
 - Are we inside the main ```users``` array? (```in_users_array```)
 - Did we just see a ```"username"``` key? (```in_username_key```)
 
-```
+```rust
 use rill_json::{parse_streaming, ParserEvent};
 
 let big_json = r#"

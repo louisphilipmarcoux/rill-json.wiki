@@ -12,17 +12,17 @@ This is the main entry point for the streaming parser. It takes a JSON string sl
 
 ```rust pub enum ParserEvent```
 
-This enum represents the "events" that the StreamingParser yields.
+This enum represents the "events" that the ```rust StreamingParser``` yields.
 
-- StartObject - The start of an object ({).
-- EndObject - The end of an object (}).
-- StartArray - The start of an array (\[).
-- EndArray - The end of an array (\]).
-- Key(String) - An object key (e.g., "name" in {"name": ...}).
-- String(String) - A string value (e.g., "value" in ... : "value").
-- Number(f64) - A number value (e.g., 123, 1.5, 1e10). All numbers are parsed as f64.
-- Boolean(bool) - A boolean value (true or false).
-- Null - A null value.
+- ```rust StartObject``` - The start of an object (```rust {```).
+- ```rust EndObject``` - The end of an object (```rust }```).
+- ```rust StartArray``` - The start of an array (\[).
+- ```rust EndArray``` - The end of an array (\]).
+- ```rust Key(String)``` - An object key (e.g., "name" in {"name": ...}).
+- ```rust String(String)``` - A string value (e.g., "value" in ... : "value").
+- ```rust Number(f64)``` - A number value (e.g., 123, 1.5, 1e10). All numbers are parsed as f64.
+- ```rust Boolean(bool)``` - A boolean value (true or false).
+- ```rust Null``` - A null value.
 
 ### pub enum JsonValue
 

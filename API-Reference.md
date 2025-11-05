@@ -5,12 +5,12 @@ This is a detailed reference for all public items exposed by the rill-json crate
 This is the main entry point for the streaming parser. It takes a JSON string slice and returns an Iterator over parser events.
 
 - **Arguments:**
-  - ```rust input: &'_ str ```: A string slice containing the JSON data to be parsed.
+  - ```rust input: &'_ str``` : A string slice containing the JSON data to be parsed.
 - **Returns:**
-  - ```rust Ok(StreamingParser&lt;'\_&gt;) ```: A struct that implements the Iterator trait.
-  - ```rust Err(ParseError) ```: An error if the input exceeds the 10MB size limit (this check happens before parsing).
+  - ```rust Ok(StreamingParser&lt;'\_&gt;)``` : A struct that implements the Iterator trait.
+  - ```rust Err(ParseError)``` : An error if the input exceeds the 10MB size limit (this check happens before parsing).
 
-```rust pub enum ParserEvent ```
+```rust pub enum ParserEvent```
 
 This enum represents the "events" that the StreamingParser yields.
 

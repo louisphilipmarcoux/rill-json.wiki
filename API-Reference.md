@@ -10,7 +10,7 @@ This is the main entry point for the streaming parser. It takes a JSON string sl
   - ```Ok(StreamingParser&lt;'\_&gt;)``` : A struct that implements the ```Iterator``` trait.
   - ```Err(ParseError)``` : An error if the input exceeds the 10MB size limit (this check happens before parsing).
 
-```rust pub enum ParserEvent```
+### `rust pub enum ParserEvent`
 
 This enum represents the "events" that the ```StreamingParser``` yields.
 
@@ -24,7 +24,7 @@ This enum represents the "events" that the ```StreamingParser``` yields.
 - ```Boolean(bool)``` - A boolean value (```true``` or ```false```).
 - ```Null``` - A ```null``` value.
 
-```pub enum JsonValue```
+### `pub enum JsonValue`
 
 This enum is a native Rust representation of any valid JSON value. It is primarily used for **serializing** data _into_ a JSON string.
 
@@ -35,7 +35,7 @@ This enum is a native Rust representation of any valid JSON value. It is primari
 - ```Array(Vec&lt;JsonValue&gt;)```
 - ```Object(HashMap&lt;String, JsonValue&gt;)```
 
-```impl JsonValue```
+### `impl JsonValue`
 
 Methods for serializing a ```JsonValue``` instance.
 
@@ -52,7 +52,7 @@ Methods for serializing a ```JsonValue``` instance.
         }
     ```
 
-```pub struct ParseError```
+### `pub struct ParseError`
 
 The error type returned by the parser.
 

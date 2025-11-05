@@ -1,6 +1,6 @@
 This is a detailed reference for all public items exposed by the rill-json crate.
 
-```pub fn parse_streaming(input: &'_ str) -> Result&lt;StreamingParser<'\_&gt;, ParseError>```
+### `pub fn parse_streaming(input: &'_ str) -> Result&lt;StreamingParser<'\_&gt;, ParseError>`
 
 This is the main entry point for the streaming parser. It takes a JSON string slice and returns an Iterator over parser events.
 

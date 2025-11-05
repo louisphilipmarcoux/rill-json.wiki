@@ -6,7 +6,7 @@ The main function is parse_streaming(), which returns a Result&lt;StreamingParse
 
 This example (also in the README.md) shows how to find the _first_ occurrence of a value associated with a key.
 
-use rill_json::{parse_streaming, ParserEvent};  
+  use rill_json::{parse_streaming, ParserEvent};  
 <br/>let json_data = r#"{ "name": "Babbage", "id": 1815 }"#;  
 let mut parser = parse_streaming(json_data).unwrap();  
 let mut found_name_key = false;  

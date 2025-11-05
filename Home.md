@@ -3,7 +3,7 @@ Welcome to the rust-json-parser wiki!
 
 Welcome to the official wiki for `rill-json`, a fast, safe, and RFC 8259-compliant JSON parser and serializer built in 100% safe Rust.
 
-The main [README.md](https://github.com/YOUR_USERNAME/rill-json) for the repository provides a quick-start guide. This wiki is for more in-depth documentation for users and contributors.
+The main [README.md](https://github.com/louisphilipmarcoux/rill-json) for the repository provides a quick-start guide. This wiki is for more in-depth documentation for users and contributors.
 
 ## Table of Contents
 

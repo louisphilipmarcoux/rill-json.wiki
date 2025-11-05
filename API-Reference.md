@@ -1,28 +1,28 @@
 This is a detailed reference for all public items exposed by the rill-json crate.
 
-```rust pub fn parse_streaming(input: &'_ str) -> Result&lt;StreamingParser<'\_&gt;, ParseError>```
+```pub fn parse_streaming(input: &'_ str) -> Result&lt;StreamingParser<'\_&gt;, ParseError>```
 
 This is the main entry point for the streaming parser. It takes a JSON string slice and returns an Iterator over parser events.
 
 - **Arguments:**
-  - ```rust input: &'_ str``` : A string slice containing the JSON data to be parsed.
+  - ```input: &'_ str``` : A string slice containing the JSON data to be parsed.
 - **Returns:**
-  - ```rust Ok(StreamingParser&lt;'\_&gt;)``` : A struct that implements the Iterator trait.
-  - ```rust Err(ParseError)``` : An error if the input exceeds the 10MB size limit (this check happens before parsing).
+  - ```Ok(StreamingParser&lt;'\_&gt;)``` : A struct that implements the Iterator trait.
+  - ```Err(ParseError)``` : An error if the input exceeds the 10MB size limit (this check happens before parsing).
 
 ```rust pub enum ParserEvent```
 
-This enum represents the "events" that the ```rust StreamingParser``` yields.
+This enum represents the "events" that the ```StreamingParser``` yields.
 
-- ```rust StartObject``` - The start of an object (```rust {```).
-- ```rust EndObject``` - The end of an object (```rust }```).
-- ```rust StartArray``` - The start of an array (\[).
-- ```rust EndArray``` - The end of an array (\]).
-- ```rust Key(String)``` - An object key (e.g., "name" in {"name": ...}).
-- ```rust String(String)``` - A string value (e.g., "value" in ... : "value").
-- ```rust Number(f64)``` - A number value (e.g., 123, 1.5, 1e10). All numbers are parsed as f64.
-- ```rust Boolean(bool)``` - A boolean value (true or false).
-- ```rust Null``` - A null value.
+- ```StartObject``` - The start of an object (```{```).
+- ```EndObject``` - The end of an object (```}```).
+- ```StartArray``` - The start of an array (```\[```).
+- ```EndArray``` - The end of an array (\]).
+- ```Key(String)``` - An object key (e.g., "name" in {"name": ...}).
+- ```String(String)``` - A string value (e.g., "value" in ... : "value").
+- ```Number(f64)``` - A number value (e.g., 123, 1.5, 1e10). All numbers are parsed as f64.
+- ```Boolean(bool)``` - A boolean value (true or false).
+- ```Null``` - A null value.
 
 ### pub enum JsonValue
 

@@ -7,7 +7,7 @@ pub fn parse_streaming(input: &'_ str) -> Result&lt;StreamingParser<'\_&gt;, Par
 This is the main entry point for the streaming parser. It takes a JSON string slice and returns an Iterator over parser events.
 
 - **Arguments:**
-  - input: &'_ str: A string slice containing the JSON data to be parsed.
+  - ```rust input: &'_ str ```: A string slice containing the JSON data to be parsed.
 - **Returns:**
   - Ok(StreamingParser&lt;'\_&gt;): A struct that implements the Iterator trait.
   - Err(ParseError): An error if the input exceeds the 10MB size limit (this check happens before parsing).

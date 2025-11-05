@@ -1,4 +1,3 @@
-Welcome to the rust-json-parser wiki!
 # Welcome to the rill-json Wiki!
 
 Welcome to the official wiki for `rill-json`, a fast, safe, and RFC 8259-compliant JSON parser and serializer built in 100% safe Rust.

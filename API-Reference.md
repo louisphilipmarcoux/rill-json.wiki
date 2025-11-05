@@ -52,10 +52,10 @@ Methods for serializing a ```JsonValue``` instance.
         }
     ```
 
-### pub struct ParseError
+```pub struct ParseError```
 
 The error type returned by the parser.
 
-- pub message: String - A human-readable description of what went wrong.
-- pub line: usize - The 1-indexed line number where the error occurred.
-- pub column: usize - The 1-indexed column number where the error occurred.
+- ```pub message: String``` - A human-readable description of what went wrong.
+- ```pub line: usize``` - The 1-indexed line number where the error occurred.
+- ```pub column: usize``` - The 1-indexed column number where the error occurred.

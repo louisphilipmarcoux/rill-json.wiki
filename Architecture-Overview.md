@@ -1,5 +1,3 @@
-# Architecture Overview
-
 This document explains the internal design of `rill-json` for contributors.
 
 The library is designed in two main stages, a classic compiler design that separates "lexing" from "parsing."

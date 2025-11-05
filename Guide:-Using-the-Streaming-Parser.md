@@ -1,5 +1,3 @@
-# Guide: Using the Streaming Parser
-
 The primary feature of `rill-json` is its high-performance, low-memory streaming parser. It works by turning the JSON input into an `Iterator` that you loop over, reacting to "events" as they are found. This means you can parse a 1GB file without ever loading more than a few bytes into memory at a time.
 
 

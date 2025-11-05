@@ -44,11 +44,13 @@ Methods for serializing a ```JsonValue``` instance.
   - Example: ```{"key":"value","id":1}```
 - ```pub fn stringify_pretty(&self) -> String```
   - Serializes the ```JsonValue``` into a human-readable, indented ("pretty-printed") JSON string.
-  - Example:  
+  - Example:
+```
         {  
         "key": "value",  
         "id": 1  
-        }  
+        }
+```
 
 ### pub struct ParseError
 

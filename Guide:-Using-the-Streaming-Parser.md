@@ -1,12 +1,12 @@
-The primary feature of rill-json is its high-performance, low-memory streaming parser. It works by turning the JSON input into an Iterator that you loop over, reacting to "events" as they are found. This means you can parse a 1GB file without ever loading more than a few bytes into memory at a time.
+The primary feature of ```rill-json``` is its high-performance, low-memory streaming parser. It works by turning the JSON input into an Iterator that you loop over, reacting to "events" as they are found. This means you can parse a 1GB file without ever loading more than a few bytes into memory at a time.
 
-The main function is parse_streaming(), which returns a Result&lt;StreamingParser, ParseError&gt;.
+The main function is ```parse_streaming()```, which returns a ```Result&lt;StreamingParser, ParseError&gt;```.
 
 ### Basic Example: Finding a Single Value
 
-This example (also in the README.md) shows how to find the _first_ occurrence of a value associated with a key.
+This example (also in the ```README.md```) shows how to find the _first_ occurrence of a value associated with a key.
 
-```rust
+```
 use rill_json::{parse_streaming, ParserEvent};
 
 let json_data = r#"{ "name": "Babbage", "id": 1815 }"#;

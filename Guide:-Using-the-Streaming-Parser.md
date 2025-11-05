@@ -41,47 +41,59 @@ This requires a small state machine to track:
 - Are we inside the main users array? (in_users_array)
 - Did we just see a "username" key? (in_username_key)
 
-use rill_json::{parse_streaming, ParserEvent};  
-<br/>let big_json = r#"  
-{  
-"total": 2,  
-"users": \[  
-{ "id": 1, "username": "ada_l" },  
-{ "id": 2, "username": "babbage_c" }  
-\]  
-}  
-"#;  
-<br/>let mut parser = parse_streaming(big_json).unwrap();  
-<br/>// Our simple state  
-let mut in_users_array = false;  
-let mut in_username_key = false;  
-<br/>let mut found_usernames = Vec::new();  
-<br/>while let Some(event) = parser.next() {  
-match event.unwrap() {  
-// We found the "users" key  
-ParserEvent::Key(key) if key == "users" => {  
-// The next event \*must\* be StartArray  
-in_users_array = true;  
-}  
-<br/>// We are in the "users" array and found a key  
-ParserEvent::Key(key) if in_users_array && key == "username" => {  
-in_username_key = true;  
-}  
-<br/>// We are in the right array \*and\* just saw the right key  
-ParserEvent::String(value) if in_users_array && in_username_key => {  
-found_usernames.push(value);  
-in_username_key = false; // Reset for the next object  
-}  
-<br/>// We hit the end of the "users" array  
-ParserEvent::EndArray if in_users_array => {  
-in_users_array = false; // We're done with this array  
-break; // No need to parse the rest of the file  
-}  
-<br/>// Reset the username key flag if we see any other event  
-_ => {  
-in_username_key = false;  
-}  
-}  
-}  
-<br/>assert_eq!(found_usernames, vec!\["ada_l", "babbage_c"\]);  
+```rust
+use rill_json::{parse_streaming, ParserEvent};
+
+let big_json = r#"
+{
+  "total": 2,
+  "users": [
+    { "id": 1, "username": "ada_l" },
+    { "id": 2, "username": "babbage_c" }
+  ]
+}
+"#;
+
+let mut parser = parse_streaming(big_json).unwrap();
+
+// Our simple state
+let mut in_users_array = false;
+let mut in_username_key = false;
+
+let mut found_usernames = Vec::new();
+
+while let Some(event) = parser.next() {
+    match event.unwrap() {
+        // We found the "users" key
+        ParserEvent::Key(key) if key == "users" => {
+            // The next event *must* be StartArray
+            in_users_array = true;
+        }
+        
+        // We are in the "users" array and found a key
+        ParserEvent::Key(key) if in_users_array && key == "username" => {
+            in_username_key = true;
+        }
+
+        // We are in the right array *and* just saw the right key
+        ParserEvent::String(value) if in_users_array && in_username_key => {
+            found_usernames.push(value);
+            in_username_key = false; // Reset for the next object
+        }
+        
+        // We hit the end of the "users" array
+        ParserEvent::EndArray if in_users_array => {
+            in_users_array = false; // We're done with this array
+            break; // No need to parse the rest of the file
+        }
+
+        // Reset the username key flag if we see any other event
+        _ => {
+            in_username_key = false;
+        }
+    }
+}
+
+assert_eq!(found_usernames, vec!["ada_l", "babbage_c"]);
 println!("Found users: {:?}", found_usernames);
+```

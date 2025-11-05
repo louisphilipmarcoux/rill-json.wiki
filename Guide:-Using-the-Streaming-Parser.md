@@ -1,36 +1,83 @@
-The primary feature of `rill-json` is its high-performance, low-memory streaming parser. It works by turning the JSON input into an `Iterator` that you loop over, reacting to "events" as they are found. This means you can parse a 1GB file without ever loading more than a few bytes into memory at a time.
+The primary feature of rill-json is its high-performance, low-memory streaming parser. It works by turning the JSON input into an Iterator that you loop over, reacting to "events" as they are found. This means you can parse a 1GB file without ever loading more than a few bytes into memory at a time.
 
-
-
-The main function is `parse_streaming()`, which returns a `Result<StreamingParser, ParseError>`.
-
----
+The main function is parse_streaming(), which returns a Result&lt;StreamingParser, ParseError&gt;.
 
 ### Basic Example: Finding a Single Value
 
-This example (also in the `README.md`) shows how to find the *first* occurrence of a value associated with a key.
+This example (also in the README.md) shows how to find the _first_ occurrence of a value associated with a key.
 
-```rust
-use rill_json::{parse_streaming, ParserEvent};
+use rill_json::{parse_streaming, ParserEvent};  
+<br/>let json_data = r#"{ "name": "Babbage", "id": 1815 }"#;  
+let mut parser = parse_streaming(json_data).unwrap();  
+let mut found_name_key = false;  
+<br/>while let Some(event) = parser.next() {  
+match event.unwrap() {  
+// 1. We found a key...  
+ParserEvent::Key(key) if key == "name" => {  
+found_name_key = true;  
+}  
+// 2. ...so the \*next\* string event is our value.  
+ParserEvent::String(value) if found_name_key => {  
+println!("Found name: {}", value); // Prints "Babbage"  
+break; // We're done, stop parsing.  
+}  
+// 3. Reset if we find any other value  
+_ => {  
+found_name_key = false;  
+}  
+}  
+}  
 
-let json_data = r#"{ "name": "Babbage", "id": 1815 }"#;
-let mut parser = parse_streaming(json_data).unwrap();
-let mut found_name_key = false;
+### Advanced Example: Parsing an Array of Objects
 
-while let Some(event) = parser.next() {
-    match event.unwrap() {
-        // 1. We found a key...
-        ParserEvent::Key(key) if key == "name" => {
-            found_name_key = true;
-        }
-        // 2. ...so the *next* string event is our value.
-        ParserEvent::String(value) if found_name_key => {
-            println!("Found name: {}", value); // Prints "Babbage"
-            break; // We're done, stop parsing.
-        }
-        // 3. Reset if we find any other value
-        _ => {
-            found_name_key = false;
-        }
-    }
-}
+A more complex task is to parse a _list_ of items. For example, let's find the username of _every_ user in an array.
+
+This requires a small state machine to track:
+
+- Are we inside the main users array? (in_users_array)
+- Did we just see a "username" key? (in_username_key)
+
+use rill_json::{parse_streaming, ParserEvent};  
+<br/>let big_json = r#"  
+{  
+"total": 2,  
+"users": \[  
+{ "id": 1, "username": "ada_l" },  
+{ "id": 2, "username": "babbage_c" }  
+\]  
+}  
+"#;  
+<br/>let mut parser = parse_streaming(big_json).unwrap();  
+<br/>// Our simple state  
+let mut in_users_array = false;  
+let mut in_username_key = false;  
+<br/>let mut found_usernames = Vec::new();  
+<br/>while let Some(event) = parser.next() {  
+match event.unwrap() {  
+// We found the "users" key  
+ParserEvent::Key(key) if key == "users" => {  
+// The next event \*must\* be StartArray  
+in_users_array = true;  
+}  
+<br/>// We are in the "users" array and found a key  
+ParserEvent::Key(key) if in_users_array && key == "username" => {  
+in_username_key = true;  
+}  
+<br/>// We are in the right array \*and\* just saw the right key  
+ParserEvent::String(value) if in_users_array && in_username_key => {  
+found_usernames.push(value);  
+in_username_key = false; // Reset for the next object  
+}  
+<br/>// We hit the end of the "users" array  
+ParserEvent::EndArray if in_users_array => {  
+in_users_array = false; // We're done with this array  
+break; // No need to parse the rest of the file  
+}  
+<br/>// Reset the username key flag if we see any other event  
+_ => {  
+in_username_key = false;  
+}  
+}  
+}  
+<br/>assert_eq!(found_usernames, vec!\["ada_l", "babbage_c"\]);  
+println!("Found users: {:?}", found_usernames);

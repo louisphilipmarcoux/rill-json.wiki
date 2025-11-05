@@ -7,27 +7,29 @@ The main function is parse_streaming(), which returns a Result&lt;StreamingParse
 This example (also in the README.md) shows how to find the _first_ occurrence of a value associated with a key.
 
 ```rust
-use rill_json::{parse_streaming, ParserEvent};  
-<br/>let json_data = r#"{ "name": "Babbage", "id": 1815 }"#;  
-let mut parser = parse_streaming(json_data).unwrap();  
-let mut found_name_key = false;  
-<br/>while let Some(event) = parser.next() {  
-match event.unwrap() {  
-// 1. We found a key...  
-ParserEvent::Key(key) if key == "name" => {  
-found_name_key = true;  
-}  
-// 2. ...so the \*next\* string event is our value.  
-ParserEvent::String(value) if found_name_key => {  
-println!("Found name: {}", value); // Prints "Babbage"  
-break; // We're done, stop parsing.  
-}  
-// 3. Reset if we find any other value  
-_ => {  
-found_name_key = false;  
-}  
-}  
-}  
+use rill_json::{parse_streaming, ParserEvent};
+
+let json_data = r#"{ "name": "Babbage", "id": 1815 }"#;
+let mut parser = parse_streaming(json_data).unwrap();
+let mut found_name_key = false;
+
+while let Some(event) = parser.next() {
+    match event.unwrap() {
+        // 1. We found a key...
+        ParserEvent::Key(key) if key == "name" => {
+            found_name_key = true;
+        }
+        // 2. ...so the *next* string event is our value.
+        ParserEvent::String(value) if found_name_key => {
+            println!("Found name: {}", value); // Prints "Babbage"
+            break; // We're done, stop parsing.
+        }
+        // 3. Reset if we find any other value
+        _ => {
+            found_name_key = false;
+        }
+    }
+}
 ```
 
 ### Advanced Example: Parsing an Array of Objects

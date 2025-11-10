@@ -1,10 +1,10 @@
 We welcome contributions of all kinds, from bug reports to new features!
 
-## Code of Conduct
+# Code of Conduct
 
 This project adheres to the Rust Code of Conduct. We are committed to providing a friendly, safe, and welcoming environment for all.
 
-## Reporting Bugs
+# Reporting Bugs
 
 If you find a bug, please [open an issue](https://github.com/louisphilipmarcoux/rill-json/issues) and provide:
 * A clear description of the bug.
@@ -12,7 +12,7 @@ If you find a bug, please [open an issue](https://github.com/louisphilipmarcoux/
 * The error message you received (if any).
 * The expected behavior.
 
-## Submitting Pull Requests
+# Submitting Pull Requests
 
 If you'd like to contribute code, please follow these steps:
 

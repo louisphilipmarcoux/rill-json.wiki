@@ -1,5 +1,3 @@
-# How to Contribute
-
 We welcome contributions of all kinds, from bug reports to new features!
 
 ## Code of Conduct

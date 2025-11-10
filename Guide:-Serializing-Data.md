@@ -1,5 +1,3 @@
-# Guide: Serializing Data (Stringify)
-
 `rill-json` includes a "serializer" that can convert native Rust data structures into a JSON string. It does this using the `JsonValue` enum.
 
 You must build a `JsonValue` instance yourself, and then you can call `.stringify()` or `.stringify_pretty()` on it.

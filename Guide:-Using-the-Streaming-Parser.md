@@ -1,15 +1,26 @@
-The primary feature of ```rill-json``` is its high-performance, low-memory streaming parser. It works by turning the JSON input into an Iterator that you loop over, reacting to "events" as they are found. This means you can parse a 1GB file without ever loading more than a few bytes into memory at a time.
+The primary feature of `rill-json` is its high-performance, low-memory streaming parser[cite: 1]. It works by turning the JSON input into an **Iterator** that you loop over, reacting to "events" as they are found[cite: 2]. This allows you to parse multi-gigabyte files without ever loading the whole file into memory.
 
-The main function is ```parse_streaming()```, which returns a ```Result&lt;StreamingParser, ParseError&gt;```.
+The main function is `parse_streaming()`.
+
+### How "Events" Work
+
+A small input like `{"id": 1}` would produce the following events:
+1.  `ParserEvent::StartObject`
+2.  `ParserEvent::Key("id".into())`
+3.  `ParserEvent::Number(JsonNumber::I64(1))`
+4.  `ParserEvent::EndObject`
+
+---
 
 ### Basic Example: Finding a Single Value
 
-This example (also in the ```README.md```) shows how to find the _first_ occurrence of a value associated with a key.
+This example shows how to find the *first* occurrence of a value associated with a key.
 
 ```rust
-use rill_json::{parse_streaming, ParserEvent};
+use rill_json::{parse_streaming, ParserEvent, JsonNumber};
 
 let json_data = r#"{ "name": "Babbage", "id": 1815 }"#;
+
 let mut parser = parse_streaming(json_data).unwrap();
 let mut found_name_key = false;
 
@@ -34,12 +45,12 @@ while let Some(event) = parser.next() {
 
 ### Advanced Example: Parsing an Array of Objects
 
-A more complex task is to parse a _list_ of items. For example, let's find the ```username``` of _every_ user in an array.
+A more complex task is to parse a _list_ of items. For example, let's find the `username` of _every_ user in an array.
 
 This requires a small state machine to track:
 
-- Are we inside the main ```users``` array? (```in_users_array```)
-- Did we just see a ```"username"``` key? (```in_username_key```)
+- Are we inside the main `users` array? (`in_users_array`)
+- Did we just see a `"username"` key? (`in_username_key`)
 
 ```rust
 use rill_json::{parse_streaming, ParserEvent};
